@@ -7,7 +7,11 @@ import jwt
 
 from spypointapi import SpypointApi
 from spypointapi.cameras.camera_api_response import CameraApiResponse
-from spypointapi.spypoint_api import SpypointApiInvalidCredentialsError, SpypointApiError
+from spypointapi.spypoint_api import (
+    SpypointApiError,
+    SpypointApiInvalidCredentialsError,
+)
+
 from .spypoint_server_for_test import SpypointServerForTest
 
 
@@ -17,7 +21,7 @@ class TestSpypointApi(unittest.IsolatedAsyncioTestCase):
 
     async def test_authenticates_with_username_and_password(self):
         with SpypointServerForTest() as server:
-            token = jwt.encode({'exp': 1627417600}, 'secret')
+            token = jwt.encode({'exp': 1627417600}, 'longer-secret-1234567890-1234567890')
             server.prepare_login_response({'token': token})
 
             async with aiohttp.ClientSession() as session:

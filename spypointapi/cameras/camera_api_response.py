@@ -1,19 +1,19 @@
 from datetime import datetime
-from typing import Dict, Any, List
+from typing import Any
 
-from .subscription_api_response import SubscriptionApiResponse
 from .. import Camera
 from .camera import Coordinates, TransmitTime
+from .subscription_api_response import SubscriptionApiResponse
 
 
 class CameraApiResponse:
 
     @classmethod
-    def from_json(cls, data: List[Dict[str, Any]]) -> List[Camera]:
+    def from_json(cls, data: list[dict[str, Any]]) -> list[Camera]:
         return [CameraApiResponse.camera_from_json(d) for d in data]
 
     @classmethod
-    def camera_from_json(cls, data: Dict[str, Any]) -> Camera:
+    def camera_from_json(cls, data: dict[str, Any]) -> Camera:
         config = data.get('config', {})
         status = data.get('status', {})
         subscription = SubscriptionApiResponse.subscription_from_json(data.get('subscriptions'))
@@ -60,7 +60,7 @@ class CameraApiResponse:
         return datetime.fromisoformat(status['lastUpdate'][:-1]).replace(tzinfo=datetime.now().astimezone().tzinfo)
 
     @classmethod
-    def temperature_from_json(cls, temperature: Dict[str, Any] | None) -> int | None:
+    def temperature_from_json(cls, temperature: dict[str, Any] | None) -> int | None:
         if not temperature or None in (temperature.get('unit'), temperature.get('value')):
             return None
 
@@ -69,13 +69,13 @@ class CameraApiResponse:
         return value if unit == 'C' else int((value - 32) * 5 / 9)
 
     @classmethod
-    def battery_from_json(cls, batteries: Dict[str, Any] | None) -> str | None:
+    def battery_from_json(cls, batteries: dict[str, Any] | None) -> str | None:
         if not batteries:
             return None
         return max(batteries)
 
     @classmethod
-    def memory_from_json(cls, memory: Dict[str, Any] | None) -> float | None:
+    def memory_from_json(cls, memory: dict[str, Any] | None) -> float | None:
         if not memory:
             return None
         if memory.get('size', 0) == 0:
@@ -83,13 +83,13 @@ class CameraApiResponse:
         return round(memory.get('used') / memory.get('size') * 100, 2)
 
     @classmethod
-    def transmit_time_from_json(cls, transmit_time: Dict[str, Any] | None) -> TransmitTime | None:
+    def transmit_time_from_json(cls, transmit_time: dict[str, Any] | None) -> TransmitTime | None:
         if not transmit_time or None in (transmit_time.get('hour'), transmit_time.get('minute')):
             return None
         return TransmitTime(hour=transmit_time['hour'], minute=transmit_time['minute'])
 
     @classmethod
-    def notifications_from_json(cls, notifications: Dict[str, Any] | None) -> List[str] | None:
+    def notifications_from_json(cls, notifications: dict[str, Any] | None) -> list[str] | None:
         if notifications is None:
             return None
         return [str(notification) for notification in notifications]
@@ -102,7 +102,7 @@ class CameraApiResponse:
         return owner.strip()
 
     @classmethod
-    def coordinates_from_json(cls, coordinates: List[Any] | None) -> Coordinates | None:
+    def coordinates_from_json(cls, coordinates: list[Any] | None) -> Coordinates | None:
         if (coordinates is None
                 or len(coordinates) < 1
                 or coordinates[0].get('position', {}).get('type', '') != 'Point'

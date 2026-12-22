@@ -1,6 +1,8 @@
 import unittest
 
-from spypointapi.shared_cameras.shared_cameras_api_response import SharedCamerasApiResponse
+from spypointapi.shared_cameras.shared_cameras_api_response import (
+    SharedCamerasApiResponse,
+)
 
 
 class TestSharedCamerasApiResponse(unittest.TestCase):

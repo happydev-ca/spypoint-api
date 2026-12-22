@@ -2,13 +2,14 @@ import asyncio
 from datetime import datetime, timedelta
 from http import HTTPStatus
 from logging import Logger, getLogger
-from typing import List
-import jwt
-from aiohttp import ClientSession, ClientResponse
 
-from . import Camera, SpypointApiError, SpypointApiInvalidCredentialsError
+import jwt
+from aiohttp import ClientResponse, ClientSession
+
+from . import Camera
 from .cameras.camera_api_response import CameraApiResponse
 from .shared_cameras.shared_cameras_api_response import SharedCamerasApiResponse
+from .spypoint_api_errors import SpypointApiError, SpypointApiInvalidCredentialsError
 
 LOGGER: Logger = getLogger(__package__)
 
@@ -44,17 +45,17 @@ class SpypointApi:
         if not response.ok:
             raise SpypointApiError(response)
 
-    async def async_get_cameras(self) -> List[Camera]:
+    async def async_get_cameras(self) -> list[Camera]:
         own_cameras = await self.async_get_own_cameras()
         shared_cameras = await self.async_get_shared_cameras()
         return own_cameras + shared_cameras
 
-    async def async_get_own_cameras(self) -> List[Camera]:
+    async def async_get_own_cameras(self) -> list[Camera]:
         async with await self._get('/camera/all') as response:
             body = await response.json()
             return CameraApiResponse.from_json(body)
 
-    async def async_get_shared_cameras(self) -> List[Camera]:
+    async def async_get_shared_cameras(self) -> list[Camera]:
         async with await self._get('/shared-cameras/all') as response:
             body = await response.json()
             camera_ids = SharedCamerasApiResponse.from_json(body)
@@ -83,6 +84,6 @@ class SpypointApi:
             raise SpypointApiError(response)
 
     @staticmethod
-    async def _log(url: str, response: ClientResponse, headers: dict, json: dict = None) -> None:
+    async def _log(url: str, response: ClientResponse, headers: dict, json: dict | None = None) -> None:
         LOGGER.debug(
             f"{url} : Request[[ headers=[{headers}] body=[{json}] ]] - Response[[ status=[{response.status}] headers=[{dict(response.headers)}] body=[{await response.text()}] ]]")

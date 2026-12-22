@@ -1,6 +1,7 @@
-import aiohttp
 import asyncio
 import os
+
+import aiohttp
 
 from spypointapi import SpypointApi
 

@@ -1,10 +1,9 @@
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from typing import TypeAlias, List
 
-Percentage: TypeAlias = float
-Celsius: TypeAlias = int
-Degrees: TypeAlias = float
+type Percentage = float
+type Celsius = int
+type Degrees = float
 
 
 @dataclass()
@@ -32,7 +31,7 @@ class Camera:
     battery: Percentage | None = None
     battery_type: str | None = None
     memory: Percentage | None = None
-    notifications: List[str] | None = None
+    notifications: list[str] | None = None
     owner: str | None = None
     coordinates: Coordinates | None = None
     activation_date: datetime | None = None

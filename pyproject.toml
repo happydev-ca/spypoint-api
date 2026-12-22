@@ -12,8 +12,8 @@ classifiers = [
     "Topic :: Home Automation",
 ]
 
-requires-python = ">=3.13"
-dependencies = ["aiohttp"]
+requires-python = ">=3.14"
+dependencies = ["aiohttp", "tzdata"]
 
 [project.urls]
 Homepage = "https://github.com/happydev-ca/spypoint-api"
